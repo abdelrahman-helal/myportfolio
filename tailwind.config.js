@@ -7,7 +7,7 @@ module.exports = {
         terminal: "#0a0a0f",
         terminalLight: "#12121a",
         terminalBorder: "#1e1e2e",
-        neonGreen: "#00ff88",
+        accentBlue: "#7dd3fc",
         neonBlue: "#00d4ff",
         neonPurple: "#a855f7",
         dimText: "#8892a4",

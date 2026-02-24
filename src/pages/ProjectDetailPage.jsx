@@ -32,7 +32,7 @@ function ProjectImage({ src, caption }) {
         className="my-8"
       >
         <div
-          className="bg-terminalLight border border-terminalBorder rounded-xl overflow-hidden cursor-pointer hover:border-neonGreen/30 transition-colors"
+          className="bg-terminalLight border border-terminalBorder rounded-xl overflow-hidden cursor-pointer hover:border-accentBlue/30 transition-colors"
           onClick={() => setExpanded(true)}
         >
           <img
@@ -79,7 +79,7 @@ export default function ProjectDetailPage() {
           </h1>
           <Link
             to="/projects"
-            className="text-neonGreen hover:text-neonBlue transition-colors"
+            className="text-accentBlue hover:text-neonBlue transition-colors"
           >
             Back to projects
           </Link>
@@ -109,7 +109,7 @@ export default function ProjectDetailPage() {
         <div className="relative z-10 max-w-4xl mx-auto px-6">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 text-sm text-dimText hover:text-neonGreen transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-sm text-dimText hover:text-accentBlue transition-colors mb-8"
           >
             <FiArrowLeft size={16} /> Back to projects
           </Link>
@@ -135,7 +135,7 @@ export default function ProjectDetailPage() {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1 text-xs font-mono font-medium rounded bg-terminal text-neonGreen border border-terminalBorder"
+                className="px-3 py-1 text-xs font-mono font-medium rounded bg-terminal text-accentBlue border border-terminalBorder"
               >
                 [{tag}]
               </span>
@@ -157,7 +157,7 @@ export default function ProjectDetailPage() {
                   transition={{ delay: 0.5 + i * 0.1 }}
                   className="text-center"
                 >
-                  <div className="text-2xl md:text-3xl font-bold font-mono text-neonGreen">
+                  <div className="text-2xl md:text-3xl font-bold font-mono text-accentBlue">
                     {stat.value}
                   </div>
                   <div className="text-dimText text-xs font-mono mt-1">

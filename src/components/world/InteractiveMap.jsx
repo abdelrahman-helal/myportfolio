@@ -46,12 +46,12 @@ export default function InteractiveMap() {
           >
             <motion.circle
               r={6}
-              fill="#00ff88"
+              fill="#7dd3fc"
               stroke="#0a0a0f"
               strokeWidth={2}
               whileHover={{ scale: 1.5 }}
               className="cursor-pointer"
-              style={{ filter: "drop-shadow(0 0 6px rgba(0,255,136,0.5))" }}
+              style={{ filter: "drop-shadow(0 0 6px rgba(125,211,252,0.5))" }}
             />
             <text
               textAnchor="middle"

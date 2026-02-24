@@ -24,13 +24,13 @@ export default function CityModal({ city, onClose }) {
         <div className="p-6">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 text-dimText hover:text-neonGreen transition-colors"
+            className="absolute top-4 right-4 p-2 text-dimText hover:text-accentBlue transition-colors"
             aria-label="Close"
           >
             <FiX size={24} />
           </button>
 
-          <div className="flex items-center gap-2 text-neonGreen mb-1">
+          <div className="flex items-center gap-2 text-accentBlue mb-1">
             <FiMapPin size={18} />
             <span className="text-sm font-mono font-medium">
               {city.country}
@@ -45,13 +45,13 @@ export default function CityModal({ city, onClose }) {
           </p>
 
           {city.photos && city.photos.length > 0 && (
-            <div className="grid grid-cols-2 gap-3">
+            <div>
               {city.photos.map((photo, i) => (
                 <img
                   key={i}
                   src={photo}
                   alt={`${city.name} ${i + 1}`}
-                  className="rounded-lg w-full h-32 object-cover border border-terminalBorder"
+                  className="rounded-lg w-full h-auto object-cover border border-terminalBorder"
                 />
               ))}
             </div>

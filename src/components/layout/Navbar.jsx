@@ -21,13 +21,13 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-terminal/95 backdrop-blur-sm text-brightText border-b border-terminalBorder shadow-[0_1px_20px_rgba(0,255,136,0.05)]">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-terminal/95 backdrop-blur-sm text-brightText border-b border-terminalBorder shadow-[0_1px_20px_rgba(125,211,252,0.05)]">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link to="/" className="text-xl font-bold tracking-tight font-mono">
           Abdelrahman
-          <span className="text-neonGreen">.</span>
+          <span className="text-accentBlue">.</span>
           <span
-            className="text-neonGreen ml-0.5"
+            className="text-accentBlue ml-0.5"
             style={{ opacity: cursorVisible ? 1 : 0 }}
           >
             █
@@ -40,9 +40,9 @@ export default function Navbar() {
             <Link
               key={link.to}
               to={link.to}
-              className={`relative py-1 text-sm font-medium transition-colors hover:text-neonGreen ${
+              className={`relative py-1 text-sm font-medium transition-colors hover:text-accentBlue ${
                 location.pathname === link.to
-                  ? "text-neonGreen"
+                  ? "text-accentBlue"
                   : "text-dimText"
               }`}
             >
@@ -50,7 +50,7 @@ export default function Navbar() {
               {location.pathname === link.to && (
                 <motion.div
                   layoutId="nav-underline"
-                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-neonGreen rounded-full shadow-[0_0_8px_rgba(0,255,136,0.5)]"
+                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-accentBlue rounded-full shadow-[0_0_8px_rgba(125,211,252,0.5)]"
                 />
               )}
             </Link>
@@ -59,7 +59,7 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden text-2xl text-dimText hover:text-neonGreen transition-colors"
+          className="md:hidden text-2xl text-dimText hover:text-accentBlue transition-colors"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -82,9 +82,9 @@ export default function Navbar() {
                   key={link.to}
                   to={link.to}
                   onClick={() => setOpen(false)}
-                  className={`text-sm font-medium transition-colors hover:text-neonGreen ${
+                  className={`text-sm font-medium transition-colors hover:text-accentBlue ${
                     location.pathname === link.to
-                      ? "text-neonGreen"
+                      ? "text-accentBlue"
                       : "text-dimText"
                   }`}
                 >

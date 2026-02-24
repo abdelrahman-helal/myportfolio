@@ -32,7 +32,7 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.1 }}
-            className="text-neonGreen font-mono text-sm mb-2"
+            className="text-accentBlue font-mono text-sm mb-2"
           >
             {">"} Hello, I'm
             <span className="animate-pulse ml-1">_</span>
@@ -54,15 +54,6 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="text-xl md:text-2xl text-neonBlue font-mono mb-6"
-          >
-            Data Scientist &amp; Physicist
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
             className="text-dimText max-w-lg leading-relaxed mb-8 font-mono text-sm"
           >
             Physicist by training. ML engineer by obsession. Graduating from
@@ -75,14 +66,14 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.0 }}
+            transition={{ delay: 0.8 }}
             className="flex gap-5"
           >
             <a
               href="https://github.com/abdelrahmanhelal"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 border border-terminalBorder rounded-full hover:border-neonGreen hover:text-neonGreen hover:shadow-[0_0_15px_rgba(0,255,136,0.3)] transition-all duration-300"
+              className="p-3 border border-terminalBorder rounded-full hover:border-accentBlue hover:text-accentBlue hover:shadow-[0_0_15px_rgba(125,211,252,0.3)] transition-all duration-300"
               aria-label="GitHub"
             >
               <FiGithub size={22} />
@@ -113,7 +104,7 @@ export default function HeroSection() {
           transition={{ delay: 0.3, duration: 0.6 }}
           className="flex-shrink-0"
         >
-          <div className="w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden ring-4 ring-neonGreen/30 shadow-[0_0_30px_rgba(0,255,136,0.15)]">
+          <div className="w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden ring-4 ring-accentBlue/30 shadow-[0_0_30px_rgba(125,211,252,0.15)]">
             <img
               src={profilePhoto}
               alt="Abdelrahman Helal"

@@ -19,9 +19,9 @@ export default function AroundTheWorldPage() {
           transition={{ delay: 0.1 }}
           className="text-dimText mb-12 max-w-2xl"
         >
-          As a Minerva University student, I've lived and studied in seven
-          cities across four continents. Click on a pin to learn more about each
-          location.
+          As a Minerva University student, I've lived and studied in four
+          countries across four continents. Click on a pin to learn more about
+          each location.
         </motion.p>
 
         <motion.div

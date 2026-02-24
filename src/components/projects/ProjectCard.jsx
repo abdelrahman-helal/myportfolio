@@ -11,9 +11,9 @@ export default function ProjectCard({ project, index }) {
       transition={{ duration: 0.5, delay: index * 0.15 }}
       whileHover={{
         y: -6,
-        boxShadow: "0 0 30px rgba(0,255,136,0.1)",
+        boxShadow: "0 0 30px rgba(125,211,252,0.1)",
       }}
-      className="bg-terminalLight rounded-2xl p-6 border border-terminalBorder hover:border-neonGreen/40 transition-colors flex flex-col"
+      className="bg-terminalLight rounded-2xl p-6 border border-terminalBorder hover:border-accentBlue/40 transition-colors flex flex-col"
     >
       <h3 className="text-xl font-semibold text-brightText mb-3">
         {project.title}
@@ -25,7 +25,7 @@ export default function ProjectCard({ project, index }) {
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="px-3 py-1 text-xs font-mono font-medium rounded bg-terminal text-neonGreen border border-terminalBorder"
+            className="px-3 py-1 text-xs font-mono font-medium rounded bg-terminal text-accentBlue border border-terminalBorder"
           >
             [{tag}]
           </span>
@@ -33,7 +33,7 @@ export default function ProjectCard({ project, index }) {
       </div>
       <Link
         to={`/projects/${project.id}`}
-        className="inline-flex items-center gap-2 text-sm font-medium text-neonGreen hover:text-neonBlue transition-colors"
+        className="inline-flex items-center gap-2 text-sm font-medium text-accentBlue hover:text-neonBlue transition-colors"
       >
         View Details <FiArrowRight size={14} />
       </Link>

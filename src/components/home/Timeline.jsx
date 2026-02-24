@@ -17,9 +17,9 @@ export default function Timeline() {
 
         <div className="relative">
           {/* Center line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-neonGreen via-neonBlue to-neonPurple transform -translate-x-1/2 hidden md:block shadow-[0_0_8px_rgba(0,255,136,0.3)]" />
+          <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-accentBlue via-neonBlue to-neonPurple transform -translate-x-1/2 hidden md:block shadow-[0_0_8px_rgba(125,211,252,0.3)]" />
           {/* Mobile line */}
-          <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-neonGreen via-neonBlue to-neonPurple md:hidden shadow-[0_0_8px_rgba(0,255,136,0.3)]" />
+          <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-accentBlue via-neonBlue to-neonPurple md:hidden shadow-[0_0_8px_rgba(125,211,252,0.3)]" />
 
           <div className="flex flex-col gap-12">
             {experiences.map((exp, index) => (

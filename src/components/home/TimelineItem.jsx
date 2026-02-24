@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const dotColors = ["#00ff88", "#00d4ff", "#a855f7", "#00ff88"];
+const dotColors = ["#7dd3fc", "#00d4ff", "#a855f7", "#7dd3fc"];
 
 export default function TimelineItem({ experience, index }) {
   const isLeft = experience.side === "left";
@@ -71,12 +71,12 @@ export default function TimelineItem({ experience, index }) {
 
 function Card({ experience }) {
   return (
-    <div className="bg-terminalLight rounded-xl p-5 border border-terminalBorder hover:border-neonGreen/30 transition-colors">
-      <h3 className="text-lg font-semibold text-brightText">
+    <div className="bg-terminalLight rounded-xl p-6 border border-terminalBorder hover:border-accentBlue/30 transition-colors">
+      <h3 className="text-xl font-semibold text-brightText">
         {experience.title}
       </h3>
       <p className="text-dimText text-sm mt-1">{experience.organization}</p>
-      <p className="text-neonGreen text-xs font-mono font-medium mt-2">
+      <p className="text-accentBlue text-xs font-mono font-medium mt-2">
         {experience.date}
       </p>
     </div>

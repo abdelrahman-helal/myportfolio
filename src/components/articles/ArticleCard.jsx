@@ -10,9 +10,9 @@ export default function ArticleCard({ article, index }) {
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
       whileHover={{ y: -4 }}
-      className="bg-terminalLight rounded-xl p-6 border border-terminalBorder hover:border-neonGreen/30 transition-colors"
+      className="bg-terminalLight rounded-xl p-6 border border-terminalBorder hover:border-accentBlue/30 transition-colors"
     >
-      <p className="text-xs text-neonGreen font-mono font-medium mb-2">
+      <p className="text-xs text-accentBlue font-mono font-medium mb-2">
         {article.date}
       </p>
       <h3 className="text-lg font-semibold text-brightText mb-2">
@@ -23,7 +23,7 @@ export default function ArticleCard({ article, index }) {
       </p>
       <Link
         to={`/articles/${article.slug}`}
-        className="inline-flex items-center gap-2 text-sm font-medium text-neonGreen hover:text-neonBlue transition-colors"
+        className="inline-flex items-center gap-2 text-sm font-medium text-accentBlue hover:text-neonBlue transition-colors"
       >
         Read more <FiArrowRight size={14} />
       </Link>

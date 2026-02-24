@@ -12,7 +12,7 @@ export default function Footer() {
             href="https://github.com/abdelrahmanhelal"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-neonGreen transition-colors"
+            className="hover:text-accentBlue transition-colors"
             aria-label="GitHub"
           >
             <FiGithub size={20} />
@@ -21,14 +21,14 @@ export default function Footer() {
             href="https://linkedin.com/in/abdelrahman-helal"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-neonGreen transition-colors"
+            className="hover:text-accentBlue transition-colors"
             aria-label="LinkedIn"
           >
             <FiLinkedin size={20} />
           </a>
           <a
             href="mailto:abdelrahman@uni.minerva.edu"
-            className="hover:text-neonGreen transition-colors"
+            className="hover:text-accentBlue transition-colors"
             aria-label="Email"
           >
             <FiMail size={20} />

@@ -36,3 +36,40 @@ body {
   scrollbar-width: thin;
   scrollbar-color: #1e1e2e #0a0a0f;
 }
+
+/* KaTeX equation styling */
+.article-content .katex-display {
+  display: block !important;
+  text-align: center !important;
+  margin: 2rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.article-content .katex-display > .katex {
+  display: inline-block !important;
+  text-align: center !important;
+}
+
+.article-content .math.math-display {
+  display: block !important;
+  text-align: center !important;
+  margin: 2rem 0 !important;
+}
+
+.article-content p > .katex-display,
+.article-content p > span.katex-display,
+.article-content p > span > .katex-display {
+  display: block !important;
+  text-align: center !important;
+  margin: 2rem 0 !important;
+}
+
+/* Ensure any element containing only a katex-display is centered */
+.article-content .katex-html {
+  text-align: center !important;
+}
+
+.article-content .katex {
+  color: #e2e8f0;
+}
