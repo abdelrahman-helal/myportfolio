@@ -15,6 +15,13 @@ const IMAGE_PATHS = {
   cross_dataset: "/images/projects/capstone/cross_dataset.png",
   tpc_wires: "/images/projects/nugraph/tpc_wires.png",
   confusion_matrix: "/images/projects/nugraph/confusion_matrix.png",
+  attention_viz: "/images/projects/transformers/attention_viz.png",
+  layer0: "/images/projects/transformers/layer0.png",
+  layer5: "/images/projects/transformers/layer5.png",
+  layer10: "/images/projects/transformers/layer10.png",
+  induction_55: "/images/projects/transformers/5.5.png",
+  induction_51: "/images/projects/transformers/5.1.png",
+  induction_31: "/images/projects/transformers/3.1.png",
 };
 
 function ProjectImage({ src, caption }) {

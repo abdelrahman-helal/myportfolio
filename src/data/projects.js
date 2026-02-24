@@ -135,4 +135,80 @@ export const projects = [
       ],
     },
   },
+  {
+    id: 4,
+    title: "Transformers and Interpretability",
+    description:
+      "Built a small GPT-2 from scratch in PyTorch (same architecture, 2 layers instead of 12) and trained it on personal essays. Then used transformer_lens and circuitsvis to open the black box: visualizing attention patterns across layers and heads, identifying self-attention vs. previous-token heads, and discovering induction circuits responsible for in-context learning.",
+    tags: ["PyTorch", "Transformers", "Interpretability", "NLP"],
+    link: "https://github.com/abdelrahmanhelal",
+    detail: {
+      sections: [
+        {
+          title: "Overview",
+          content:
+            "The Transformer architecture (Vaswani et al., 2017) revolutionized the field of artificial intelligence and set the basis for language models. One of the first attempts to make LMs was GPT-2 (Radford et al., 2019). In this project, I implement a smaller version of GPT-2 with the same architecture but 2 layers instead of 12, and train it on a dataset comprising all my personal essays and academic statements for graduate school admission. The model was able to generate full sentences, but due to the limited training data, it tends to repeat full sentences, which is an expected behavior.\n\nIn the second part, I investigate the model's attention scores at different attention heads and spot interesting patterns, using transformer_lens and circuitsvis. Some of these patterns include which heads focus on the current token and which ones focus on the previous token. I also discuss induction circuits, which are responsible for in-context learning.",
+        },
+        {
+          title: "Building the Model",
+          content:
+            "The model uses 12 layers of the transformer blocks used in GPT-2 (Radford et al., 2018). Since I only use a small training dataset and have limited computing resources, I implemented the model with 2 layers. The block has three components: Masked Multi Self Attention, Layer Norm, and Feed Forward, along with an initial embedding layer.\n\nThe transformer block defines a query, key, and value for each token. The query specifies what the token searches for in other tokens; the key indicates what the token itself contains; and the value specifies what the token returns to other queries. These three are learned by matrices Q = XW^Q, K = XW^K, V = XW^V. The Scaled-Dot Product Attention is then calculated as Attention(Q, K, V) = Softmax(QK^T / sqrt(d)) V, where we scale by sqrt(d) to preserve the variance. Before applying the Softmax, we mask the upper triangular part of the matrix by setting its values to -inf, ensuring that each query can only receive responses from the tokens preceding it.\n\nThe Layer Normalization transforms the embedding vectors to keep their mean at 0 and variance at 1, using LN(x) = (x - E(x)) / sqrt(Var(x) + epsilon). The MLP layer applies a linear transformation using learnable parameters: MLP(x) = Wx + b.",
+          figure: {
+            src: "attention_viz",
+            caption:
+              "Visualization of the Self-Attention Mechanism showing the role of Query, Key, and Value vectors in the Scaled Dot-Product Attention workflow.",
+          },
+        },
+        {
+          title: "Residual Stream and Training",
+          content:
+            "The full model wraps everything into a TransformerBlock class and introduces the residual stream, a core concept in interpretability. At the very beginning, we generate an embedding x from the input as x = W_E[token] + W_E[pos]. After it passes the first attention layer, the result is neither a pure embedding nor a final output, but an intermediate step. The residual stream is the vector that gets updated after each attention and MLP layer: x_L = x_0 + sum(a_i + m_i) for i = 1 to L, where a_i and m_i are the attention and MLP outputs from layer i.\n\nI trained the model with my essays (around 30,000 characters), achieving a loss of ~0.011 after 4 epochs. The model generates coherent text when given prompts related to the essays' content, though it is highly overfitting due to the limited data. For example, given the prompt 'I want to do a PhD because', the model generated text about teachers fostering critical thinking, astrophysics research, and pivoting to Human-Centered AI for social impact, reflecting the content of my actual essays.",
+        },
+        {
+          title: "Opening the Black Box",
+          content:
+            "Using transformer_lens, I fed the pre-trained GPT-2 (12 layers, 12 heads each = 144 attention matrices) a text sequence and visualized the attention matrices calculated at each head. The first layer (heads 1-5) shows a strong activation along the diagonal, but the activations become noisier as we move to layer 5. For layer 10, the highest activations are for the first token ('end of text'), which corresponds to the first column of the matrix.\n\nFocusing on individual heads of layer 1, heads 1, 3, and 5 have most of the attention weights along the diagonal, meaning that each token attends to itself the most. Head 10, however, has most of the activations on the second diagonal (one below the main diagonal), meaning each token attends to its preceding token the most, which adds a sense of locality to the model.",
+          figures: [
+            {
+              src: "layer0",
+              caption: "Attention patterns of Layer 0: strong diagonal activation across most heads.",
+            },
+            {
+              src: "layer5",
+              caption: "Attention patterns of Layer 5: noisier activations with more distributed attention.",
+            },
+            {
+              src: "layer10",
+              caption: "Attention patterns of Layer 10: highest activations shift to the first token (end of text).",
+            },
+          ],
+        },
+        {
+          title: "Induction Circuits",
+          content:
+            "Another interesting behavior that appears when investigating the attention patterns is called induction circuits. When there is repeated text in the prompt, the model learns this pattern regardless of the training data. For example, if the prompt has 'Data Science' twice, the model will predict 'Science' after the second 'Data' since it had seen it before in the prompt.\n\nI tested this by using the repeated text 'My name is Abdelrahman and I study Data Science. My name is Abdelrahman and I study Data Science.' The induction circuits can be activated by an activation on a diagonal corresponding to the length of the sequence. This pattern appeared in several heads across different layers, including Layer 1 Head 3, Layer 5 Head 1, and Layer 5 Head 5, confirming the presence of induction heads that enable in-context learning in the model.",
+          figures: [
+            {
+              src: "induction_31",
+              caption: "Layer 1 Head 3: induction pattern showing attention along the sequence-length diagonal.",
+            },
+            {
+              src: "induction_51",
+              caption: "Layer 5 Head 1: induction pattern with concentrated activations at repeated token positions.",
+            },
+            {
+              src: "induction_55",
+              caption: "Layer 5 Head 5: induction pattern confirming in-context learning across multiple heads.",
+            },
+          ],
+        },
+      ],
+      stats: [
+        { label: "Layers", value: "2" },
+        { label: "Attn Heads", value: "12" },
+        { label: "Final Loss", value: "0.011" },
+        { label: "Patterns Found", value: "3" },
+      ],
+    },
+  },
 ];
