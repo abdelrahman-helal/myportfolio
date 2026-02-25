@@ -13,6 +13,8 @@ const IMAGE_PATHS = {
   gnn_eval: "/images/projects/capstone/gnn_eval.png",
   graph_var: "/images/projects/capstone/graph_var.png",
   cross_dataset: "/images/projects/capstone/cross_dataset.png",
+  feynstein_image_question: "/images/projects/feynstein/image-question.png",
+  feynstein_peer: "/images/projects/feynstein/peer.png",
   tpc_wires: "/images/projects/nugraph/tpc_wires.png",
   confusion_matrix: "/images/projects/nugraph/confusion_matrix.png",
   attention_viz: "/images/projects/transformers/attention_viz.png",

@@ -2,6 +2,7 @@ export const projects = [
   {
     id: 1,
     title: "Inferring Dark Matter Halo Mass with Graph Neural Networks",
+    thumbnail: "/images/projects/capstone/thumbnail.jpg",
     description:
       "Applied Graph Neural Networks to predict dark matter halo masses from the FIREbox cosmological simulation. Constructed three graph topologies — KD-Tree radius-based, Watts-Strogatz small-world, and Barabási-Albert scale-free — from 6,213 filtered halos using 3D position, velocity, stellar mass, and halo radius as node features. A GraphSAGE regressor with two SAGEConv layers achieved R² = 0.92. Cross-dataset experiments tested generalization to the IllustrisTNG300-1 simulation.",
     tags: ["PyTorch", "GNN", "Astrophysics", "Docker", "W&B"],
@@ -57,8 +58,9 @@ export const projects = [
   {
     id: 2,
     title: "Feynstein: AI Physics Tutor",
+    thumbnail: "/images/projects/feynstein/thumbnail.png",
     description:
-      "An intelligent physics tutoring platform combining conversational AI with retrieval-augmented generation (RAG) to provide step-by-step solutions. Users ask physics questions via text or upload equation images for analysis. Built with Flask, LangChain, and Google Gemini 2.0 Flash, using a Chroma vector database of physics textbooks for context-aware responses. Features Firebase authentication, persistent chat history, and LaTeX rendering with MathJax.",
+      "An intelligent physics tutoring platform combining conversational AI with retrieval-augmented generation (RAG) to provide step-by-step solutions. Users ask physics questions via text or upload equation images for analysis. Built with Flask, LangChain, and Google Gemini 2.0 Flash, using a Pinecone vector database of physics textbooks for context-aware responses. Features Firebase authentication, persistent chat history, and LaTeX rendering with MathJax.",
     tags: ["Flask", "LangChain", "RAG", "Gemini", "Firebase"],
     link: "https://github.com/abdelrahmanhelal",
     detail: {
@@ -71,17 +73,27 @@ export const projects = [
         {
           title: "Architecture",
           content:
-            "The platform is built on a Flask backend orchestrated by LangChain, which manages the conversational pipeline and retrieval logic. At its core, Google Gemini 2.0 Flash serves as the reasoning engine, chosen for its strong performance on scientific and mathematical content, fast inference speed, and multimodal capabilities that enable equation image analysis.\n\nThe retrieval-augmented generation pipeline centers on a Chroma vector database that stores dense embeddings computed from physics textbooks. When a student submits a question, the system embeds the query and retrieves the most semantically relevant passages from the textbook corpus. These passages are injected into the prompt context alongside the student's question, grounding the model's response in verified physics content rather than relying solely on parametric knowledge.\n\nFirebase handles user authentication and session management, allowing students to create accounts, log in securely, and access their conversation history across devices. Chat persistence is implemented through LangGraph checkpoints, which serialize the full conversation state — including retrieved context and intermediate reasoning steps — enabling seamless session resumption. LaTeX rendering via MathJax ensures that mathematical expressions are displayed clearly and correctly in the browser.",
+            "The platform is built on a Flask backend orchestrated by LangChain, which manages the conversational pipeline and retrieval logic. At its core, Google Gemini 2.0 Flash serves as the reasoning engine, chosen for its strong performance on scientific and mathematical content, fast inference speed, and multimodal capabilities that enable equation image analysis.\n\nThe retrieval-augmented generation pipeline centers on a Pinecone vector database that stores dense embeddings computed from physics textbooks. When a student submits a question, the system embeds the query and retrieves the most semantically relevant passages from the textbook corpus. These passages are injected into the prompt context alongside the student's question, grounding the model's response in verified physics content rather than relying solely on parametric knowledge.\n\nFirebase handles user authentication and session management, allowing students to create accounts, log in securely, and access their conversation history across devices. Chat persistence is implemented through LangGraph checkpoints, which serialize the full conversation state — including retrieved context and intermediate reasoning steps — enabling seamless session resumption. LaTeX rendering via MathJax ensures that mathematical expressions are displayed clearly and correctly in the browser.",
+          figure: {
+            src: "feynstein_image_question",
+            caption:
+              "Feynstein's image upload interface: a student submits a photo of a physics problem and receives a step-by-step solution.",
+          },
         },
         {
           title: "Peer-Teacher Mode",
           content:
             "One of Feynstein's most innovative features is its Peer-Teacher Mode, which provides an observational learning experience inspired by educational research on vicarious learning. In this mode, the user selects a physics topic of interest, and two AI agents engage in a structured dialogue — one playing the role of a curious student and another acting as a knowledgeable teacher.\n\nThe student agent asks questions, makes deliberate mistakes, and expresses common misconceptions that real physics students often hold. The teacher agent responds by identifying these misconceptions, providing corrections with clear explanations, and guiding the student through problem-solving step by step. The conversation unfolds naturally, with the student agent occasionally pushing back or asking follow-up questions, creating a realistic and engaging learning dialogue.\n\nThis feature allows users to learn by observing a well-structured tutoring interaction without the pressure of being the one asking questions. Research in educational psychology suggests that observing expert-novice interactions can be highly effective for learning, particularly when the novice's mistakes mirror the observer's own misunderstandings. The Peer-Teacher Mode makes this pedagogical technique accessible at scale, with AI agents that can cover any physics topic on demand.",
+          figure: {
+            src: "feynstein_peer",
+            caption:
+              "Peer-Teacher Mode: two AI agents (student and teacher) engage in a live dialogue on Angular Momentum, letting the user learn by observation.",
+          },
         },
       ],
       stats: [
         { label: "LLM", value: "Gemini 2.0" },
-        { label: "Vector DB", value: "Chroma" },
+        { label: "Vector DB", value: "Pinecone" },
         { label: "Framework", value: "LangChain" },
         { label: "Auth", value: "Firebase" },
       ],
@@ -90,6 +102,7 @@ export const projects = [
   {
     id: 3,
     title: "Multi-modal GNN for Neutrino Event Reconstruction",
+    thumbnail: "/images/projects/nugraph/thumbnail.png",
     description:
       "Extended NuGraph2 by incorporating optical photomultiplier tube (PMT) data alongside wire-plane TPC data for neutrino interaction reconstruction in Fermilab's MicroBooNE detector. Designed two graph architectures for integrating optical hits using PyTorch Geometric heterogeneous data objects, with MLP encoders and attention-based message passing. The model trained successfully with comparable filter recall to the original.",
     tags: ["PyTorch", "GNN", "Physics", "HPC"],
@@ -138,6 +151,7 @@ export const projects = [
   {
     id: 4,
     title: "Transformers and Interpretability",
+    thumbnail: "/images/projects/transformers/thumbnail.png",
     description:
       "Built a small GPT-2 from scratch in PyTorch (same architecture, 2 layers instead of 12) and trained it on personal essays. Then used transformer_lens and circuitsvis to open the black box: visualizing attention patterns across layers and heads, identifying self-attention vs. previous-token heads, and discovering induction circuits responsible for in-context learning.",
     tags: ["PyTorch", "Transformers", "Interpretability", "NLP"],

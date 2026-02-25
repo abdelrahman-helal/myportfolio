@@ -13,8 +13,19 @@ export default function ProjectCard({ project, index }) {
         y: -6,
         boxShadow: "0 0 30px rgba(125,211,252,0.1)",
       }}
-      className="bg-terminalLight rounded-2xl p-6 border border-terminalBorder hover:border-accentBlue/40 transition-colors flex flex-col"
+      className="bg-terminalLight rounded-2xl overflow-hidden border border-terminalBorder hover:border-accentBlue/40 transition-colors flex flex-col"
     >
+      {project.thumbnail && (
+        <div className="w-full h-44 overflow-hidden">
+          <img
+            src={project.thumbnail}
+            alt={project.title}
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      )}
+      <div className="p-6 flex flex-col flex-1">
       <h3 className="text-xl font-semibold text-brightText mb-3">
         {project.title}
       </h3>
@@ -37,6 +48,7 @@ export default function ProjectCard({ project, index }) {
       >
         View Details <FiArrowRight size={14} />
       </Link>
+      </div>
     </motion.div>
   );
 }
