@@ -10,21 +10,53 @@ const links = [
   { to: "/around-the-world", label: "Around the World" },
 ];
 
+const NAMES = ["Abdelrahman", "Prof. Helal"];
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const [cursorVisible, setCursorVisible] = useState(true);
+  const [displayText, setDisplayText] = useState("");
+  const [nameIndex, setNameIndex] = useState(0);
+  const [phase, setPhase] = useState("typing");
 
   useEffect(() => {
     const interval = setInterval(() => setCursorVisible((v) => !v), 530);
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const fullName = NAMES[nameIndex];
+
+    if (phase === "typing") {
+      if (displayText.length < fullName.length) {
+        const t = setTimeout(() => setDisplayText(fullName.slice(0, displayText.length + 1)), 80);
+        return () => clearTimeout(t);
+      } else {
+        const t = setTimeout(() => setPhase("erasing"), 1200);
+        return () => clearTimeout(t);
+      }
+    }
+
+    if (phase === "erasing") {
+      if (displayText.length > 0) {
+        const t = setTimeout(() => setDisplayText(displayText.slice(0, -1)), 50);
+        return () => clearTimeout(t);
+      } else {
+        const t = setTimeout(() => {
+          setNameIndex((i) => (i + 1) % NAMES.length);
+          setPhase("typing");
+        }, 300);
+        return () => clearTimeout(t);
+      }
+    }
+  }, [phase, displayText, nameIndex]);
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-terminal/95 backdrop-blur-sm text-brightText border-b border-terminalBorder shadow-[0_1px_20px_rgba(125,211,252,0.05)]">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link to="/" className="text-xl font-bold tracking-tight font-mono">
-          Abdelrahman
+          {displayText}
           <span className="text-accentBlue">.</span>
           <span
             className="text-accentBlue ml-0.5"
